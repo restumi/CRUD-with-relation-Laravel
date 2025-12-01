@@ -21,6 +21,9 @@
                     <x-nav-link :href="route('communities.index')" :active="request()->routeIs('communities.index')">
                         {{ __('Community') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('communities.my')" :active="request()->routeIs('communities.my')">
+                        {{ __('My Community') }}
+                    </x-nav-link>
                 </div>
             </div>
 

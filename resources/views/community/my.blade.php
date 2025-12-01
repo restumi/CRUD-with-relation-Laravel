@@ -19,7 +19,10 @@
                         <div class="space-y-4">
                             @foreach($communities as $community)
                                 <div class="flex justify-between items-center p-4 border rounded">
-                                    <span class="font-medium">{{ $community->name }}</span>
+                                    {{-- <span class="font-medium">{{ $community->name }}</span> --}}
+                                    <a href="{{ route('communities.show', $community) }}" class="hover:underline font-medium text-black">
+                                        {{ $community->name }}
+                                    </a>
                                     <form action="{{ route('communities.leave', $community) }}" method="POST" class="inline">
                                         @csrf
                                         @method('DELETE')

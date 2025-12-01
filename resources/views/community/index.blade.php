@@ -18,7 +18,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach($communities as $community)
                         <div class="bg-white p-6 rounded shadow-sm">
-                            <h3 class="font-bold text-lg">{{ $community->name }}</h3>
+                            <a href="{{ route('communities.show', $community) }}" class="font-bold text-lg hover:underline">{{ $community->name }}</a>
                             <div class="mt-4">
                                 @if(auth()->user()->communities->contains($community->id))
                                     <form action="{{ route('communities.leave', $community) }}" method="POST">

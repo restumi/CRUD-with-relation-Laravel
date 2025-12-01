@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Community;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class CommunityController extends Controller
 {
@@ -27,10 +28,10 @@ class CommunityController extends Controller
 
         Community::create([
             'name' => $request->name,
-            'slug' => \Str::slug($request->name),
+            'slug' => Str::slug($request->name),
         ]);
 
-        return redirect()->route('community.index')->with('success', 'Comunity created!');
+        return redirect()->route('communities.index')->with('success', 'Comunity created!');
     }
 
     public function myCommunities()
@@ -54,5 +55,11 @@ class CommunityController extends Controller
     {
         Auth::user()->communities()->detach($community->id);
         return back()->with('success', 'Left community!');
+    }
+
+    public function show(Community $community)
+    {
+        $community->load('users');
+        return view('community.show', compact('community'));
     }
 }

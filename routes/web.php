@@ -37,6 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/communities/create', [CommunityController::class, 'create'])->name('communities.create');
     Route::post('/communities', [CommunityController::class, 'store'])->name('communities.store');
     Route::get('/my-communities', [CommunityController::class, 'myCommunities'])->name('communities.my');
+    Route::get('/communities/{community}', [CommunityController::class, 'show'])->name('communities.show');
 
     // Join / Leave
     Route::post('/communities/{community}/join', [CommunityController::class, 'join'])->name('communities.join');
