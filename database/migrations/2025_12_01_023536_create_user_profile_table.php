@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade')->unique();
             $table->string('bio');
-            $table->integer('number_phone');
+            $table->integer('number_phone')->nullable();
             $table->timestamps();
         });
     }
